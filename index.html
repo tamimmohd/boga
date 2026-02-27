@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Analyzer</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff6a88,#ff99ac);
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: auto;
+  backdrop-filter: blur(10px);
+}
+
+h1 { font-size: 22px; }
+
+.question { margin-top: 25px; }
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: white;
+  color: #ff4d6d;
+  transition: 0.2s ease;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+input[type="radio"]:checked + label {
+  background: #ff4d6d;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: white;
+  color: #ff4d6d;
+}
+
+#status {
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  border-radius: 12px;
+  padding: 10px;
+  border: none;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>WHO LOVES MORE? 💖</h1>
+<p>Be honest, SAF 😌</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p>Who texts first more often?</p>
+<input type="radio" name="q1" value="Tamim" id="q1a">
+<label for="q1a" class="option">Tamim</label>
+
+<input type="radio" name="q1" value="SAF" id="q1b">
+<label for="q1b" class="option">SAF</label>
+
+<input type="radio" name="q1" value="Equal" id="q1c">
+<label for="q1c" class="option">Equal</label>
+</div>
+
+<div class="question">
+<p>Who overthinks more?</p>
+<input type="radio" name="q2" value="Tamim" id="q2a">
+<label for="q2a" class="option">Tamim</label>
+
+<input type="radio" name="q2" value="SAF" id="q2b">
+<label for="q2b" class="option">SAF</label>
+</div>
+
+<div class="question">
+<p>Who would sacrifice more?</p>
+<input type="radio" name="q3" value="Tamim" id="q3a">
+<label for="q3a" class="option">Tamim</label>
+
+<input type="radio" name="q3" value="SAF" id="q3b">
+<label for="q3b" class="option">SAF</label>
+</div>
+
+<div class="question">
+<p>Who gets jealous first?</p>
+<input type="radio" name="q4" value="Tamim" id="q4a">
+<label for="q4a" class="option">Tamim</label>
+
+<input type="radio" name="q4" value="SAF" id="q4b">
+<label for="q4b" class="option">SAF</label>
+</div>
+
+<div class="question">
+<p>If things got hard, who stays?</p>
+<input type="radio" name="q5" value="Tamim" id="q5a">
+<label for="q5a" class="option">Tamim</label>
+
+<input type="radio" name="q5" value="SAF" id="q5b">
+<label for="q5b" class="option">SAF</label>
+</div>
+
+<button type="button" onclick="analyze()">Analyze Result</button>
+
+</form>
+
+<div id="status"></div>
+
+<div id="commentSection" style="display:none;">
+<textarea id="comment" placeholder="Did the result surprise you? 😌"></textarea>
+<button onclick="submit()">Submit</button>
+</div>
+
+</div>
+
+<script>
+let scoreSAF = 0;
+let scoreTamim = 0;
+
+function analyze() {
+  const form = document.forms["quizForm"];
+  scoreSAF = 0;
+  scoreTamim = 0;
+
+  for (let i = 1; i <= 5; i++) {
+    const answer = form["q" + i].value;
+    if (!answer) {
+      alert("Answer all questions first.");
+      return;
+    }
+    if (answer === "SAF") scoreSAF++;
+    if (answer === "Tamim") scoreTamim++;
+  }
+
+  const status = document.getElementById("status");
+
+  status.innerHTML = "Analyzing emotional balance...";
+
+  setTimeout(() => {
+    let result = "";
+
+    if (scoreSAF > scoreTamim) {
+      result = `
+      You try to stay calm.<br>
+      You try to look balanced.<br><br>
+      But SAF... you feel deeper. 💖<br><br>
+      You love Tamim more.
+      `;
+    } 
+    else if (scoreTamim > scoreSAF) {
+      result = `
+      Tamim loves loudly.<br>
+      SAF loves quietly.<br><br>
+      But the effort? It’s there from both sides.
+      `;
+    } 
+    else {
+      result = `
+      Perfect balance.<br><br>
+      This isn’t a competition.<br>
+      It’s partnership.<br><br>
+      And partnerships turn into forever. 💍
+      `;
+    }
+
+    status.innerHTML = result;
+    document.getElementById("commentSection").style.display = "block";
+  }, 1500);
+}
+
+function submit() {
+  const comment = document.getElementById("comment").value;
+
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      access_key: "4aa0d5a8-2961-4d10-8b66-4239c8bb26f9",
+      score_saf: scoreSAF,
+      score_tamim: scoreTamim,
+      comment: comment
+    })
+  });
+
+  document.getElementById("status").innerHTML += "<br><br>Saved 💖";
+}
+</script>
+
+</body>
+</html>
